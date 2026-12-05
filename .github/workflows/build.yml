@@ -1,0 +1,54 @@
+name: build
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+jobs:
+  windows-mingw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install mingw-w64
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++-mingw-w64-x86-64 python3
+
+      - name: Build plugin dll
+        run: |
+          x86_64-w64-mingw32-g++ -shared -static-libgcc -static-libstdc++ -O2 -std=c++11 \
+            -fexec-charset=GBK -o ets2_coach_plugin.dll src/coach_plugin.cpp
+
+      - name: Build GUI installer base
+        run: |
+          x86_64-w64-mingw32-g++ -static -O2 -std=c++11 -mwindows -fexec-charset=GBK \
+            -o gui_base.exe src/installer_gui.cpp \
+            -lshell32 -lgdi32 -luser32 -lcomdlg32 -lole32
+
+      - name: Pack single-file installer (embed dll)
+        run: |
+          python3 - <<'EOF'
+          import struct
+          b = open('gui_base.exe','rb').read()
+          d = open('ets2_coach_plugin.dll','rb').read()
+          open('ets2_coach_installer.exe','wb').write(b + d + b'COACHDL1' + struct.pack('<Q', len(d)))
+          EOF
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ets2-coach-windows
+          path: |
+            ets2_coach_installer.exe
+            ets2_coach_plugin.dll
+
+      - name: Release (on tag)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ets2_coach_installer.exe
+            ets2_coach_plugin.dll

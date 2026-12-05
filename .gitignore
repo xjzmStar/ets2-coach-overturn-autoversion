@@ -1,0 +1,12 @@
+bin/
+dist/
+_pkg/
+*.log
+*.obj
+*.exe
+*.dll
+!src/
+media/
+__pycache__/
+.vs/
+_askpass.bat
