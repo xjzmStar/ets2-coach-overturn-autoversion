@@ -25,13 +25,6 @@
 把 `ets2_coach_plugin.dll` 放进
 `<ETS2根目录>\bin\win_x64\plugins\`（没有就新建），开游戏自启。
 
-## 源码编译
-需要 MinGW-w64 / 红熊猫自带 g++（C++11）：
-```bat
-build.bat
-```
-或参见 `.github/workflows/build.yml`（CI 用 mingw 交叉编译 Windows 产物）。
-
 ## 致谢 / License
 思路与签名参考 [sofa7320/ETS2-Coach-Overturn-No-Fail](https://github.com/sofa7320/ETS2-Coach-Overturn-No-Fail)（GPL-3.0）。
 本项目沿用 **GPL-3.0**，见 `LICENSE` 与 `NOTICE.md`。
