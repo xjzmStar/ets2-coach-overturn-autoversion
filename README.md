@@ -25,6 +25,22 @@
 把 `ets2_coach_plugin.dll` 放进
 `<ETS2根目录>\bin\win_x64\plugins\`（没有就新建），开游戏自启。
 
+## 下载被拦截怎么办（未签名说明）
+本程序为**未签名**的开源游戏补丁，且需要修改游戏内存实现功能，容易被 Windows 的 SmartScreen / 杀毒软件**误报**（并非病毒）。按下面操作放行即可：
+
+**1. SmartScreen 提示"Windows 已保护你的电脑"**
+- 点「更多信息」→「仍要运行」
+
+**2. 被标记为"来自网络的文件"**
+- 右键 exe → 属性 → 底部勾选「解除锁定 / Unblock」→ 确定
+
+**3. 杀毒软件报毒（误报）**
+- 在杀软里把该 exe / 游戏 `bin\win_x64\plugins\` 目录加入**信任/白名单**
+- 或向微软提交误报：https://www.microsoft.com/en-us/wdsi/filesubmission
+
+> 若仍不放心，可只下载 `ets2_coach_plugin.dll` 手动放进 `plugins\`，效果相同（dll 本身也需要放行）。
+> 本项目开源，源码全在仓库里可自行审阅、自行编译。
+
 ## 致谢 / License
 思路与签名参考 [sofa7320/ETS2-Coach-Overturn-No-Fail](https://github.com/sofa7320/ETS2-Coach-Overturn-No-Fail)（GPL-3.0）。
 本项目沿用 **GPL-3.0**，见 `LICENSE` 与 `NOTICE.md`。
